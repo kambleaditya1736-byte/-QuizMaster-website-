@@ -1,0 +1,19 @@
+# Git and documentation
+.git
+.gitignore
+README.md
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local logs and environment
+*.log
+.env
+.env.*
+
+# Development output
+coverage/
+dist/

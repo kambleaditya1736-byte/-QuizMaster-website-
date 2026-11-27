@@ -1,0 +1,16 @@
+# Local environment
+.env
+.env.*
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Optional local output
+coverage/
+dist/

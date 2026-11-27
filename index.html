@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5b4af2">
+  <meta name="description" content="QuizMaster — a polished local quiz experience.">
+  <title>QuizMaster</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="QuizMaster home">
+        <span class="brand-mark">Q</span><span>Quiz<span>Master</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#leaderboard" class="nav-link">Leaderboard</a>
+        <a href="#about" class="nav-link">About</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+        <button class="btn btn-ghost" id="loginBtn">Log in</button>
+        <button class="btn btn-primary" id="signupBtn">Sign up</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section id="home" class="page-section hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span>✦</span> Learn. Play. Improve.</div>
+          <h1>Challenge Your Mind. <span>Test Your Knowledge.</span></h1>
+          <p>Explore engaging quizzes across technology, science, mathematics, and more. Learn something new every round.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-large" data-start-category="Technology">Start a Quiz <span>→</span></button>
+            <a class="btn btn-outline btn-large" href="#categories">Explore Categories</a>
+          </div>
+          <div class="trust-row"><span class="avatars"><i>A</i><i>M</i><i>K</i></span><span><strong>12,000+</strong> curious minds</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Quiz preview">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="quiz-preview">
+            <div class="preview-top"><span>Technology</span><span class="timer-pill">◷ 12</span></div>
+            <div class="preview-progress"><i></i></div>
+            <p class="preview-label">QUESTION 3 OF 5</p>
+            <h3>Which technology connects devices to the internet?</h3>
+            <div class="preview-options"><button>Bluetooth</button><button class="selected">Wi-Fi <b>✓</b></button><button>USB</button></div>
+          </div>
+          <div class="float-card score-card"><span class="float-icon">★</span><div><small>Best score</small><strong>92%</strong></div></div>
+          <div class="float-card streak-card"><span class="float-icon green">⚡</span><div><small>Daily streak</small><strong>7 days</strong></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="category-strip section" id="categories">
+      <div class="container">
+        <div class="section-heading"><div><span class="kicker">EXPLORE</span><h2>Featured Categories</h2></div><a href="#categoriesGrid" class="text-link">View all <span>→</span></a></div>
+        <div class="category-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <section class="popular section">
+      <div class="container">
+        <div class="section-heading"><div><span class="kicker">TRENDING NOW</span><h2>Popular Quizzes</h2></div></div>
+        <div class="popular-grid" id="popularGrid"></div>
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <div class="container stats-grid">
+        <div><strong>25+</strong><span>Quizzes</span></div><div><strong>150+</strong><span>Questions</span></div><div><strong>12K+</strong><span>Active users</span></div><div><strong>98%</strong><span>Happy learners</span></div>
+      </div>
+      <p class="demo-note">Demo statistics shown for presentation purposes.</p>
+    </section>
+
+    <section class="how section" id="about">
+      <div class="container">
+        <div class="section-heading centered"><div><span class="kicker">HOW IT WORKS</span><h2>Three steps to smarter learning</h2></div></div>
+        <div class="steps-grid">
+          <article><div class="step-number">01</div><div class="step-icon">▦</div><h3>Choose a category</h3><p>Pick a topic that sparks your curiosity.</p></article>
+          <article><div class="step-number">02</div><div class="step-icon purple">✓</div><h3>Answer questions</h3><p>Test yourself with focused 15-second rounds.</p></article>
+          <article><div class="step-number">03</div><div class="step-icon blue">↗</div><h3>Review & improve</h3><p>Learn from explanations and track your progress.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><a class="brand" href="#home"><span class="brand-mark">Q</span><span>Quiz<span>Master</span></span></a><p>Make learning a daily adventure.</p></div>
+      <div><h4>Platform</h4><a href="#categories">Categories</a><a href="#leaderboard">Leaderboard</a><a href="#home">Popular quizzes</a></div>
+      <div><h4>Company</h4><a href="#about">About</a><a href="mailto:hello@quizmaster.local">Contact</a><a href="#home">Privacy</a></div>
+      <div><h4>Get the app</h4><p>Coming soon</p><button class="btn btn-outline" id="footerSignup">Join for free</button></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 QuizMaster</span><span>Built for curious minds.</span></div>
+  </footer>
+
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" id="authClose" aria-label="Close">×</button>
+      <div class="modal-icon">Q</div>
+      <h2 id="authTitle">Welcome back</h2>
+      <p id="authSubtitle">Log in to save your local quiz identity.</p>
+      <form id="authForm" novalidate>
+        <div class="form-field" id="nameField" hidden><label for="authName">Display name</label><input id="authName" type="text" autocomplete="name" placeholder="Your name"></div>
+        <div class="form-field"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="form-field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters" required></div>
+        <p class="form-message" id="authMessage" role="status"></p>
+        <button class="btn btn-primary btn-full" type="submit" id="authSubmit">Log in</button>
+      </form>
+      <p class="demo-auth">Demo only — no real account or authentication is created.</p>
+    </div>
+  </div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/results.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
