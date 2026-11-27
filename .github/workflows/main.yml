@@ -1,0 +1,69 @@
+
+name: QuizMaster CI-CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: CI - Validate Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check Required Files
+        run: |
+          test -f index.html
+          test -f css/style.css
+          test -d js
+          echo "Required project files found"
+
+      - name: Validate JavaScript
+        run: |
+          find js -type f -name "*.js" -print0 |
+          xargs -0 -r -n1 node --check
+
+      - name: CI Success
+        run: echo "QuizMaster validation completed successfully"
+
+      - name: Upload Website Artifact
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    name: CD - Deploy to GitHub Pages
+    needs: test
+    if: github.event_name == 'push'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy Website
+        id: deployment
+        uses: actions/deploy-pages@v4
